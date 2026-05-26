@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>BBRT Redes — TikTok Auth</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #111; color: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .box { background: #1a1a2e; border-radius: 12px; padding: 40px; max-width: 500px; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+    h2 { color: #00f2ea; margin-bottom: 8px; }
+    p { color: #aaa; margin-bottom: 24px; }
+    .code { background: #0d0d1a; border: 1px solid #333; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 14px; word-break: break-all; color: #4ade80; margin-bottom: 16px; }
+    button { background: #00f2ea; color: #111; border: none; padding: 10px 24px; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #00c4be; }
+    .error { color: #f87171; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>🎵 BBRT Redes</h2>
+  <p>Autorização TikTok concluída.<br>Copie o código abaixo e cole no sistema:</p>
+  <div class="code" id="code">Carregando...</div>
+  <button onclick="copiar()">📋 Copiar código</button>
+  <p id="msg" style="margin-top:12px;font-size:13px;"></p>
+</div>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const el = document.getElementById('code');
+  if (code) {
+    el.textContent = code;
+  } else {
+    el.textContent = 'Código não encontrado na URL.';
+    el.classList.add('error');
+  }
+  function copiar() {
+    navigator.clipboard.writeText(code || '').then(() => {
+      document.getElementById('msg').textContent = '✅ Copiado!';
+    });
+  }
+</script>
+</body>
+</html>
